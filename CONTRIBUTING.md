@@ -45,6 +45,21 @@ bun run test:web                           # browser tests of the web demo, afte
 
 CI runs all of them on every pull request. `koverVerify` fails the build when coverage drops below the gate in the Gradle build.
 
+### Layout screenshots
+
+`crease/src/jvmTest/kotlin/com/jantursky/crease/screenshot/` renders the fold-aware layouts and compares them with the PNG baselines in `crease/src/jvmTest/resources/screenshots/`. They run inside `:crease:jvmTest`.
+
+When a screenshot test fails, the message names the baseline and where the images are. The actual rendering is `<name>-actual.png` and the difference is `<name>-diff.png` in `crease/build/screenshot-diffs/`. Magenta marks the pixels that changed; everything else is the rendering faded. On a pull request, CI uploads that folder as the `layout-screenshot-diffs` artifact.
+
+If the change is intended, regenerate the baselines and look at each changed image before you commit it:
+
+```sh
+./gradlew :crease:jvmTest -Pcrease.updateScreenshots=true --tests 'com.jantursky.crease.screenshot.*'
+git status crease/src/jvmTest/resources/screenshots   # only the baselines you meant to change
+```
+
+A normal run never writes a baseline. A new screenshot test needs its baseline generated the same way, and a missing baseline fails with that command in the message.
+
 ## Conventions
 
 - Kotlin in the official style. Run `./gradlew spotlessApply` before you push.
