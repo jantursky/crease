@@ -4,6 +4,12 @@ All notable changes to `io.github.jantursky:crease` are listed here. The format 
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-11-30
+
+### Changed
+
+- The fold-aware layouts (`FoldAwareTwoPane`, `TabletopLayout` and `avoidFold()`) are now checked against pixel baselines in every posture, on macOS and Linux. The library's API and behavior are unchanged.
+
 ## [1.6.0] - 2026-11-25
 
 ### Added
@@ -64,7 +70,8 @@ All notable changes to `io.github.jantursky:crease` are listed here. The format 
 - `Modifier.avoidFold()` keeps an element's content on the larger side of a separating fold.
 - Targets: Android, iOS (iPhone Duo), JVM and wasmJs. JVM and wasmJs report no hinge unless a state is provided.
 
-[Unreleased]: https://github.com/jantursky/crease/compare/1.6.0...HEAD
+[Unreleased]: https://github.com/jantursky/crease/compare/1.7.0...HEAD
+[1.7.0]: https://github.com/jantursky/crease/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/jantursky/crease/compare/1.5.0...1.6.0
 [1.4.1]: https://github.com/jantursky/crease/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/jantursky/crease/compare/1.3.0...1.4.0

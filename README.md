@@ -36,7 +36,7 @@ Android has reported folds through Jetpack WindowManager for years, and iOS 27.1
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.jantursky:crease:1.6.0")
+            implementation("io.github.jantursky:crease:1.7.0")
         }
     }
 }
@@ -144,7 +144,7 @@ An optional artifact, `io.github.jantursky:crease-adaptive`, gives the Material3
 ```kotlin
 // build.gradle.kts
 commonMain.dependencies {
-    implementation("io.github.jantursky:crease-adaptive:1.6.0")
+    implementation("io.github.jantursky:crease-adaptive:1.7.0")
 }
 ```
 
