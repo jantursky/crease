@@ -72,6 +72,14 @@ kotlin {
     }
 }
 
+// Screenshot baselines are rewritten only when this property is set, so a normal jvmTest run only compares.
+tasks.named<Test>("jvmTest") {
+    systemProperty(
+        "crease.updateScreenshots",
+        providers.gradleProperty("crease.updateScreenshots").getOrElse("false"),
+    )
+}
+
 tasks.withType<Test>().matching { it.name == "testAndroidHostTest" }.configureEach {
     // Robolectric's newest Android sandbox builds file descriptors through JDK internals that recent JDKs
     // no longer export.
