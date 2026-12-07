@@ -5,6 +5,10 @@ sidebar:
   order: 6
 ---
 
+import faq from './_generated/faq.json'
+
+<script type="application/ld+json" set:html={JSON.stringify(faq)} />
+
 Foldables are not new, but a common Compose Multiplatform API for them is. Here is what we looked at before writing Crease.
 
 ## On Android
@@ -48,3 +52,33 @@ Rows for other packages were checked on 2026-10-24 against their own pages and m
 A team with a shared Compose UI had to write WindowManager glue on Android, Objective-C or Swift glue on iOS, and their own two-pane layout on top. Crease is that glue, once, with layouts, previews and test helpers on top, and with no hinge reported on desktop and web instead of a compile error.
 
 It does not try to be an adaptive-layout framework. For window size classes, navigation suites and list-detail scaffolds, use Compose's own adaptive libraries and add Crease for the fold.
+
+## Frequently asked questions
+
+### Is there a Kotlin Multiplatform library for foldable phones?
+
+Yes. Crease is a Kotlin Multiplatform library for Compose Multiplatform, published to Maven Central as `io.github.jantursky:crease`. It reports the hinge, the fold and the posture on Android foldables and the iPhone Duo, and reports no hinge on a phone, a desktop window or a browser.
+
+### How do I detect the hinge angle in a Kotlin Multiplatform app?
+
+Call `rememberHinge()` from shared code. Its `angle` is in degrees, 0 when shut and 180 when flat, on both Android and iOS. It is `null` when the device reports a status but has no angle sensor, and `rememberHinge()` itself returns `null` when there is no hinge.
+
+### How do I build a two-pane layout that splits at the fold in Compose Multiplatform?
+
+Use `FoldAwareTwoPane` with a `first` and a `second` composable. When a separating fold crosses the layout, it splits exactly at the fold, side by side for a vertical fold and one above the other for a horizontal one. On any other device the `fallback` decides what happens: `FirstOnly` by default, or `SideBySide` or `Stacked`.
+
+### How do I keep a button or a dialog out of the fold area in Compose?
+
+Add `Modifier.avoidFold()`. When a separating fold crosses the element, it keeps its place in the layout and draws its content on the larger side of the fold. It also works for content in a `Dialog` or `Popup`. For menus and tooltips, wrap the position provider with `rememberFoldAvoidingPopupPositionProvider`.
+
+### How do I preview and test a foldable layout without a foldable device?
+
+Wrap the composable in `ProvideFoldState` and give it a factory such as `FoldState.book()`, `FoldState.tabletop()` or `FoldState.flat()`. Every fold-aware composable then behaves as on that device, in a preview or a unit test.
+
+### How do I use UIHingeInteraction from Kotlin on the iPhone Duo?
+
+You do not call it yourself. Crease owns the interaction in a small Objective-C class compiled into the library, so the app writes no Swift or Objective-C and registers nothing at launch. It needs iOS 27.1 or later, and older systems report no hinge.
+
+### How do I show content on the outer display of a foldable from Compose?
+
+Add the separate `io.github.jantursky:crease-cover` artifact and pass your content to `CoverDisplay`. The system decides whether and where to present it, so the main UI has to work without it.

@@ -138,3 +138,5 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Build the docs site
         run: bun run build:docs
+      - name: llms.txt lists every page and the FAQ markup matches the text
+        run: python3 scripts/check-llms.py
