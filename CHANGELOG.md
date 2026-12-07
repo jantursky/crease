@@ -4,6 +4,21 @@ All notable changes to `io.github.jantursky:crease` are listed here. The format 
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-07
+
+### Added
+
+- `rememberPosture()`, `rememberFold()` and `rememberFoldState { select }` return the posture, the first fold or any value picked out of the fold state, and recompose their caller only when that value changes, not on every hinge angle reading. `rememberFoldState()` and `rememberHinge()` still follow every change of the angle.
+- `FoldAwareTwoPane(fallbackFraction = 0.5f)` sets the share of the width or height the first pane takes in the `SideBySide` and `Stacked` fallbacks. A fold still decides its own split. A value of 0 or below, or 1 or above, throws `IllegalArgumentException`. The earlier four-argument signature is kept for code compiled against an older version.
+- A "Size the panes, mirror them" example on the web demo, and pixel baselines for the fraction and for right-to-left layouts.
+
+### Changed
+
+- **Right-to-left layouts only:** `FoldAwareTwoPane` now puts the first pane on the start side, right of a vertical fold and in the right part of the `SideBySide` fallback. Left-to-right layouts, horizontal folds, the `Stacked` fallback and the reading order do not change. To keep the old placement in a right-to-left app, swap the two panes when `LocalLayoutDirection.current` is `Rtl`.
+- `FoldAwareTwoPane`, `TabletopLayout`, `Modifier.avoidFold()`, `rememberFoldAvoidingPopupPositionProvider()`, `rememberPostureTransition()`, `postureDescription()`, `rememberFoldLayoutClass()` and `rememberWindowAdaptiveInfo()` no longer recompose or measure again while the hinge angle changes inside a posture.
+- `ProvideFoldState` hands a changed state to the content below it after the provider has recomposed, so a layout settles one frame later than before.
+- Tests and CI: the fold-aware layouts are tested in right-to-left layouts and at twice the font scale, the Android fold source with and without a hinge angle sensor, and the `platform` package counts toward the coverage gate. CI prints the size of every published artifact.
+
 ## [1.7.0] - 2026-11-30
 
 ### Changed
@@ -70,7 +85,8 @@ All notable changes to `io.github.jantursky:crease` are listed here. The format 
 - `Modifier.avoidFold()` keeps an element's content on the larger side of a separating fold.
 - Targets: Android, iOS (iPhone Duo), JVM and wasmJs. JVM and wasmJs report no hinge unless a state is provided.
 
-[Unreleased]: https://github.com/jantursky/crease/compare/1.7.0...HEAD
+[Unreleased]: https://github.com/jantursky/crease/compare/1.10.0...HEAD
+[1.10.0]: https://github.com/jantursky/crease/compare/1.7.0...1.10.0
 [1.7.0]: https://github.com/jantursky/crease/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/jantursky/crease/compare/1.5.0...1.6.0
 [1.4.1]: https://github.com/jantursky/crease/compare/1.4.0...1.4.1
