@@ -78,10 +78,10 @@ kover {
     reports {
         verify {
             rule {
-                bound { minValue = 90 }
+                bound { minValue = 95 }
                 bound {
                     coverageUnits = kotlinx.kover.gradle.plugin.dsl.CoverageUnit.BRANCH
-                    minValue = 78
+                    minValue = 95
                 }
             }
         }

@@ -25,7 +25,8 @@ public final class com/jantursky/crease/FoldAvoidingPopupPositionProvider : andr
 }
 
 public final class com/jantursky/crease/FoldAwareTwoPaneKt {
-	public static final fun FoldAwareTwoPane (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lcom/jantursky/crease/TwoPaneFallback;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FoldAwareTwoPane (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lcom/jantursky/crease/TwoPaneFallback;FLandroidx/compose/runtime/Composer;II)V
+	public static final synthetic fun FoldAwareTwoPane (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lcom/jantursky/crease/TwoPaneFallback;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/jantursky/crease/FoldOrientation : java/lang/Enum {
@@ -113,8 +114,11 @@ public final class com/jantursky/crease/PostureTransition {
 
 public final class com/jantursky/crease/RememberFoldStateKt {
 	public static final fun ProvideFoldState (Lcom/jantursky/crease/FoldState;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun rememberFold (Landroidx/compose/runtime/Composer;I)Lcom/jantursky/crease/Fold;
 	public static final fun rememberFoldState (Landroidx/compose/runtime/Composer;I)Lcom/jantursky/crease/FoldState;
+	public static final fun rememberFoldState (Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;
 	public static final fun rememberHinge (Landroidx/compose/runtime/Composer;I)Lcom/jantursky/crease/Hinge;
+	public static final fun rememberPosture (Landroidx/compose/runtime/Composer;I)Lcom/jantursky/crease/Posture;
 }
 
 public final class com/jantursky/crease/TabletopLayoutKt {

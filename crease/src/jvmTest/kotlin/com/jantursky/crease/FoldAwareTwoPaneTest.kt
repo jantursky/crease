@@ -1,13 +1,18 @@
 package com.jantursky.crease
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.LayoutDirection
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 @OptIn(ExperimentalTestApi::class)
 class FoldAwareTwoPaneTest {
@@ -132,4 +137,127 @@ class FoldAwareTwoPaneTest {
             assertEquals(Rect(0f, 0f, 1000f, 800f), boundsOf("first"))
             onNodeWithTag("second").assertDoesNotExist()
         }
+
+    @Test
+    fun fallbackFractionSizesTheFirstPaneInARow() =
+        runWindowTest {
+            setWindowContent {
+                FoldAwareTwoPane(
+                    { Pane("first") },
+                    { Pane("second") },
+                    fallback = TwoPaneFallback.SideBySide,
+                    fallbackFraction = 0.3f,
+                )
+            }
+            assertEquals(Rect(0f, 0f, 300f, 800f), boundsOf("first"))
+            assertEquals(Rect(300f, 0f, 1000f, 800f), boundsOf("second"))
+        }
+
+    @Test
+    fun fallbackFractionSizesTheFirstPaneInAColumn() =
+        runWindowTest {
+            setWindowContent {
+                FoldAwareTwoPane(
+                    { Pane("first") },
+                    { Pane("second") },
+                    fallback = TwoPaneFallback.Stacked,
+                    fallbackFraction = 0.25f,
+                )
+            }
+            assertEquals(Rect(0f, 0f, 1000f, 200f), boundsOf("first"))
+            assertEquals(Rect(0f, 200f, 1000f, 800f), boundsOf("second"))
+        }
+
+    @Test
+    fun aFoldDecidesTheSplitNotTheFraction() =
+        runWindowTest {
+            setWindowContent {
+                ProvideFoldState(verticalFold(400f)) {
+                    FoldAwareTwoPane({ Pane("first") }, { Pane("second") }, fallbackFraction = 0.3f)
+                }
+            }
+            assertEquals(Rect(0f, 0f, 400f, 800f), boundsOf("first"))
+            assertEquals(Rect(400f, 0f, 1000f, 800f), boundsOf("second"))
+        }
+
+    @Test
+    fun aFractionOutsideTheRangeIsRejected() =
+        runWindowTest {
+            listOf(0f, 1f, -0.5f, 1.5f, Float.NaN).forEach { fraction ->
+                assertFailsWith<IllegalArgumentException> {
+                    setWindowContent {
+                        FoldAwareTwoPane(
+                            { Pane("first") },
+                            { Pane("second") },
+                            fallbackFraction = fraction,
+                        )
+                    }
+                }
+            }
+        }
+
+    @Test
+    fun rightToLeftPutsTheFirstPaneRightOfAVerticalFold() =
+        runWindowTest {
+            setWindowContent {
+                Rtl { ProvideFoldState(verticalFold(400f)) { FoldAwareTwoPane({ Pane("first") }, { Pane("second") }) } }
+            }
+            assertEquals(Rect(400f, 0f, 1000f, 800f), boundsOf("first"))
+            assertEquals(Rect(0f, 0f, 400f, 800f), boundsOf("second"))
+        }
+
+    @Test
+    fun rightToLeftMirrorsTheSideBySideFallback() =
+        runWindowTest {
+            setWindowContent {
+                Rtl {
+                    FoldAwareTwoPane(
+                        { Pane("first") },
+                        { Pane("second") },
+                        fallback = TwoPaneFallback.SideBySide,
+                        fallbackFraction = 0.3f,
+                    )
+                }
+            }
+            assertEquals(Rect(700f, 0f, 1000f, 800f), boundsOf("first"))
+            assertEquals(Rect(0f, 0f, 700f, 800f), boundsOf("second"))
+        }
+
+    @Test
+    fun rightToLeftLeavesHorizontalFoldsAndStackedAlone() =
+        runWindowTest {
+            setWindowContent {
+                Rtl {
+                    ProvideFoldState(FoldState.tabletop(window)) {
+                        FoldAwareTwoPane({ Pane("first") }, { Pane("second") })
+                    }
+                }
+            }
+            assertEquals(Rect(0f, 0f, 1000f, 400f), boundsOf("first"))
+            assertEquals(Rect(0f, 400f, 1000f, 800f), boundsOf("second"))
+        }
+
+    @Test
+    fun leftToRightIsUnchanged() =
+        runWindowTest {
+            setWindowContent {
+                ProvideFoldState(verticalFold(400f)) { FoldAwareTwoPane({ Pane("first") }, { Pane("second") }) }
+            }
+            assertEquals(Rect(0f, 0f, 400f, 800f), boundsOf("first"))
+        }
+
+    @Test
+    fun rightToLeftStillReadsTheFirstPaneFirst() =
+        runWindowTest {
+            setWindowContent {
+                Rtl { ProvideFoldState(verticalFold(400f)) { FoldAwareTwoPane({ Pane("first") }, { Pane("second") }) } }
+            }
+            assertEquals(0f, paneOrderOf("first"))
+            assertEquals(1f, paneOrderOf("second"))
+        }
+}
+
+@Composable
+private fun Rtl(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, content = content)
 }

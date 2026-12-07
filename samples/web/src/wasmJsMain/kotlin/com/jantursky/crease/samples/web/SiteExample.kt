@@ -13,6 +13,7 @@ import com.jantursky.crease.samples.web.examples.FoldAvoidingMenuExample
 import com.jantursky.crease.samples.web.examples.FoldGeometryExample
 import com.jantursky.crease.samples.web.examples.HingeAngleExample
 import com.jantursky.crease.samples.web.examples.ListDetailExample
+import com.jantursky.crease.samples.web.examples.PaneControlsExample
 import com.jantursky.crease.samples.web.examples.PostureChangesExample
 import com.jantursky.crease.samples.web.examples.ReadingLampExample
 import com.jantursky.crease.samples.web.examples.StackedFallbackExample
@@ -32,6 +33,7 @@ internal enum class SiteExample(
     FoldAvoidingMenu("fold-avoiding-menu", Posture.Book, { FoldAvoidingMenuExample() }),
     HingeAngle("hinge-angle", Posture.Book, { HingeAngleExample() }),
     StackedFallback("stacked-fallback", Posture.Flat, { StackedFallbackExample() }),
+    PaneControls("pane-controls", Posture.Flat, { PaneControlsExample() }),
     PostureChanges("posture-changes", Posture.Flat, { PostureChangesExample() }),
     ReadingLamp("reading-lamp", Posture.Book, { ReadingLampExample() }),
     CoverDisplay("cover-display", Posture.Flat, { CoverDisplayExample() }),

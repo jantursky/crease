@@ -56,19 +56,21 @@ fun TiltingCard() {
 ```kotlin
 import androidx.compose.runtime.Composable
 import com.jantursky.crease.Posture
-import com.jantursky.crease.rememberFoldState
+import com.jantursky.crease.rememberPosture
 
 @Composable
 fun AdaptiveScreen(
     single: @Composable () -> Unit,
     split: @Composable () -> Unit,
 ) {
-    when (rememberFoldState().posture) {
+    when (rememberPosture()) {
         Posture.Book -> split()
         Posture.Closed, Posture.Flat, Posture.Tabletop -> single()
     }
 }
 ```
+
+`rememberPosture()` recomposes the caller only when the posture changes. `rememberFoldState()` and `rememberHinge()` also recompose it for every degree of the hinge angle while someone folds the device, which is what an effect wants and a layout does not. Read the posture, or `rememberFold()` for the fold, for layout, and keep the angle for effects. For anything else, `rememberFoldState { state -> ... }` recomposes only when what you pick out changes. Crease's own layouts do the same.
 
 The posture is a pure function of the hinge and the first fold:
 

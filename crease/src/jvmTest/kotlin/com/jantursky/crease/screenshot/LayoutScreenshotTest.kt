@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.jantursky.crease.FoldAwareTwoPane
 import com.jantursky.crease.FoldState
@@ -54,6 +57,29 @@ class LayoutScreenshotTest {
                     ProvideFoldState(FoldState.tabletop(window, foldWidth = foldWidth)) { twoPane(fallback) }
                 }
             }
+        }
+    }
+
+    @Test
+    fun twoPaneFallbackFractionSizesTheFirstPane() {
+        assertScreenshot("two-pane-flat-sidebyside-fraction30") {
+            ProvideFoldState(FoldState.flat(window)) { twoPane(TwoPaneFallback.SideBySide, fraction = 0.3f) }
+        }
+        assertScreenshot("two-pane-flat-stacked-fraction30") {
+            ProvideFoldState(FoldState.flat(window)) { twoPane(TwoPaneFallback.Stacked, fraction = 0.3f) }
+        }
+    }
+
+    @Test
+    fun twoPaneInARightToLeftLayoutMirrorsTheVerticalSplit() {
+        assertScreenshot("two-pane-book-fold40-rtl") {
+            Rtl { ProvideFoldState(FoldState.book(window, foldWidth = 40f)) { twoPane(TwoPaneFallback.FirstOnly) } }
+        }
+        assertScreenshot("two-pane-flat-sidebyside-fraction30-rtl") {
+            Rtl { ProvideFoldState(FoldState.flat(window)) { twoPane(TwoPaneFallback.SideBySide, fraction = 0.3f) } }
+        }
+        assertScreenshot("two-pane-tabletop-fold40-rtl") {
+            Rtl { ProvideFoldState(FoldState.tabletop(window, foldWidth = 40f)) { twoPane(TwoPaneFallback.FirstOnly) } }
         }
     }
 
@@ -115,12 +141,21 @@ private val CONTENT = Color(0xFF00897B)
 private fun TwoPaneFallback.slug(): String = name.lowercase()
 
 @Composable
-private fun twoPane(fallback: TwoPaneFallback) {
+private fun twoPane(
+    fallback: TwoPaneFallback,
+    fraction: Float = 0.5f,
+) {
     FoldAwareTwoPane(
         first = { pane(TOP) },
         second = { pane(BOTTOM) },
         fallback = fallback,
+        fallbackFraction = fraction,
     )
+}
+
+@Composable
+private fun Rtl(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, content = content)
 }
 
 @Composable

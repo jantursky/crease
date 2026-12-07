@@ -1,6 +1,6 @@
 ---
 title: Composables and modifiers
-description: rememberFoldState, rememberHinge, rememberFoldStateFlow, rememberPostureTransition, postureDescription, ProvideFoldState, FoldAwareTwoPane, TabletopLayout, Modifier.avoidFold, rememberFoldAvoidingPopupPositionProvider and FoldAvoidingPopupPositionProvider, plus the composables of the crease-cover, crease-test and crease-adaptive artifacts.
+description: rememberFoldState, rememberHinge, rememberPosture, rememberFold, rememberFoldState with a selector, rememberFoldStateFlow, rememberPostureTransition, postureDescription, ProvideFoldState, FoldAwareTwoPane, TabletopLayout, Modifier.avoidFold, rememberFoldAvoidingPopupPositionProvider and FoldAvoidingPopupPositionProvider, plus the composables of the crease-cover, crease-test and crease-adaptive artifacts.
 ---
 
 ## rememberFoldState
@@ -20,6 +20,33 @@ public fun rememberHinge(): Hinge?
 ```
 
 The current `Hinge`, or `null`. Shorthand for `rememberFoldState().hinge`.
+
+## rememberPosture
+
+```kotlin
+@Composable
+public fun rememberPosture(): Posture
+```
+
+The current `Posture`. The caller recomposes when the posture changes, not when only the hinge angle does. Use it for layout decisions.
+
+## rememberFold
+
+```kotlin
+@Composable
+public fun rememberFold(): Fold?
+```
+
+The first fold, or `null` when there is none. The caller recomposes when that fold changes, not when only the hinge angle does.
+
+## rememberFoldState with a selector
+
+```kotlin
+@Composable
+public fun <T> rememberFoldState(select: (FoldState) -> T): T
+```
+
+A value derived from the current `FoldState`. The caller recomposes only when `select` returns a different value, compared with `equals`, so pick out what the layout needs. Return numbers, enums, data classes or lists, which compare by value. `rememberPosture()` and `rememberFold()` are shorthands for it.
 
 ## rememberFoldStateFlow
 
@@ -85,15 +112,17 @@ public fun FoldAwareTwoPane(
     second: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     fallback: TwoPaneFallback = TwoPaneFallback.FirstOnly,
+    fallbackFraction: Float = 0.5f,
 )
 ```
 
 | Parameter | Description |
 | --- | --- |
-| `first` | The left pane across a vertical fold, the top pane across a horizontal one. |
-| `second` | The right or bottom pane. |
+| `first` | The start pane: the left one across a vertical fold (the right one in a right-to-left layout), the top one across a horizontal fold. |
+| `second` | The end or bottom pane. |
 | `modifier` | Applied to the layout. |
 | `fallback` | What to show when no separating fold crosses the layout. |
+| `fallbackFraction` | The share of the width or height the first pane takes in the `SideBySide` and `Stacked` fallbacks. Above 0 and below 1, default 0.5. A fold decides the split on its own. |
 
 With a separating fold the panes split exactly at the fold, and skip its bounds when `isOccluding`. See [two-pane layouts](/guides/two-pane-layouts).
 

@@ -19,7 +19,7 @@ import androidx.compose.ui.semantics.stateDescription
  */
 @Composable
 public fun Modifier.postureDescription(describe: (Posture) -> String): Modifier {
-    val description = describe(rememberFoldState().posture)
+    val description = describe(rememberPosture())
     return semantics {
         stateDescription = description
         liveRegion = LiveRegionMode.Polite

@@ -4,6 +4,8 @@ import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.jantursky.crease.FoldState
+import com.jantursky.crease.Hinge
 import com.jantursky.crease.rememberFoldState
 
 /**
@@ -17,6 +19,17 @@ import com.jantursky.crease.rememberFoldState
 @Composable
 public fun rememberWindowAdaptiveInfo(): WindowAdaptiveInfo {
     val sizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
-    val foldState = rememberFoldState()
+    // The adaptive posture does not use the hinge angle, so leave it out: a tick of the angle then neither
+    // recomposes this call nor builds a new WindowAdaptiveInfo.
+    val foldState =
+        rememberFoldState {
+            FoldState(
+                it.hinge?.let { hinge ->
+                    Hinge(hinge.status, null)
+                },
+                it.folds,
+                it.cutouts,
+            )
+        }
     return remember(sizeClass, foldState) { WindowAdaptiveInfo(sizeClass, foldState.toWindowPosture()) }
 }

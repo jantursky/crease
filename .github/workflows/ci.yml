@@ -124,6 +124,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Publish to Maven Local and compile a consumer against it
         run: ./scripts/pack-test.sh
+      - name: Report the size of every published artifact
+        run: ./scripts/artifact-sizes.sh
 
   docs:
     runs-on: ubuntu-latest

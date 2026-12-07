@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import org.robolectric.shadows.SensorEventBuilder
 import org.robolectric.shadows.ShadowSensor
 import kotlin.test.assertEquals
@@ -135,5 +136,56 @@ class AndroidFoldSourceTest {
         assertEquals(1, sensors.listeners.size)
         source.release()
         assertEquals(0, sensors.listeners.size)
+    }
+
+    @Test
+    fun aDeviceWithoutAnAngleSensorReportsTheStatusWithoutAnAngle() {
+        sensors.removeSensor(hingeSensor)
+        owner.registry.currentState = Lifecycle.State.STARTED
+        val source = AndroidFoldSource.acquire(first)
+        idle()
+        assertEquals(0, sensors.listeners.size)
+        publisher.overrideWindowLayoutInfo(
+            TestWindowLayoutInfo(
+                listOf(
+                    FoldingFeature(
+                        activity,
+                        state = FoldingFeature.State.HALF_OPENED,
+                        orientation = FoldingFeature.Orientation.HORIZONTAL,
+                    ),
+                ),
+            ),
+        )
+        idle()
+        assertEquals(Hinge(HingeStatus.PartiallyOpen, null), source.state.value.hinge)
+        assertEquals(Posture.Tabletop, source.state.value.posture)
+        source.release()
+    }
+
+    @Test
+    @Config(sdk = [29])
+    fun beforeAndroid11TheAngleSensorIsNotUsed() {
+        owner.registry.currentState = Lifecycle.State.STARTED
+        val source = AndroidFoldSource.acquire(first)
+        assertEquals(0, sensors.listeners.size)
+        source.release()
+    }
+
+    @Test
+    fun aLayoutChangeReportsTheStateAgain() {
+        owner.registry.currentState = Lifecycle.State.STARTED
+        val source = AndroidFoldSource.acquire(first)
+        idle()
+        sensors.sendSensorEventToListeners(angle(120f))
+        val before = source.state.value
+        first.rootView.layout(0, 0, 100, 100)
+        idle()
+        assertEquals(before, source.state.value)
+        assertEquals(
+            120f,
+            source.state.value.hinge
+                ?.angle,
+        )
+        source.release()
     }
 }

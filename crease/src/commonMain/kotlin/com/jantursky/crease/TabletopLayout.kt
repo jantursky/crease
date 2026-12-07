@@ -15,8 +15,8 @@ public fun TabletopLayout(
     modifier: Modifier = Modifier,
     flat: @Composable () -> Unit = top,
 ) {
-    val state = rememberFoldState()
-    val fold = state.fold.takeIf { state.posture == Posture.Tabletop }
+    val posture = rememberPosture()
+    val fold = rememberFold().takeIf { posture == Posture.Tabletop }
     val origin = rememberWindowOrigin()
     // When flat is top itself, it shares top's slot, so its state survives a change of posture.
     val flatSlot = if (flat === top) TabletopSlot.Top else TabletopSlot.Flat

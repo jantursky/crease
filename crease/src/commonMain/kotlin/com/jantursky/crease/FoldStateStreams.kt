@@ -57,7 +57,7 @@ public class PostureTransition(
  */
 @Composable
 public fun rememberPostureTransition(): PostureTransition {
-    val current = rememberFoldState().posture
+    val current = rememberPosture()
     val last = remember { PostureHolder(current) }
     val transition = remember(current) { PostureTransition(last.value, current) }
     SideEffect { last.value = current }

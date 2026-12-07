@@ -2,10 +2,10 @@ package com.jantursky.crease.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.currentValueOf
@@ -13,15 +13,15 @@ import androidx.compose.ui.platform.LocalView
 import com.jantursky.crease.FoldState
 
 @Composable
-internal actual fun rememberPlatformFoldState(): FoldState {
+internal actual fun rememberPlatformFoldState(): State<FoldState> {
     val view = LocalView.current
-    var source by remember(view) { mutableStateOf<AndroidFoldSource?>(null) }
+    val source = remember(view) { mutableStateOf<AndroidFoldSource?>(null) }
     DisposableEffect(view) {
         val acquired = AndroidFoldSource.acquire(view)
-        source = acquired
+        source.value = acquired
         onDispose { acquired.release() }
     }
-    return source?.state?.value ?: FoldState.None
+    return remember(source) { derivedStateOf { source.value?.state?.value ?: FoldState.None } }
 }
 
 internal actual fun <T> subscribeToPlatformFoldState(

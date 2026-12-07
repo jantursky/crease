@@ -5,6 +5,7 @@ const EXAMPLES = [
   'list-detail',
   'tabletop',
   'stacked-fallback',
+  'pane-controls',
   'avoid-fold',
   'fold-avoiding-menu',
   'hinge-angle',

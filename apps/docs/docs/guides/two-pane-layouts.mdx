@@ -56,4 +56,27 @@ fun ListDetail(selected: String?) {
 
 `SideBySide` and `Stacked` are for screens where both halves matter on any device, such as a camera preview with its controls.
 
+## Fallback fraction and right-to-left
+
+`fallbackFraction` sets how much of the window the first pane takes in the `SideBySide` and `Stacked` fallbacks. The default is half. A fold ignores it, because the fold decides where the panes split.
+
+```kotlin
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import com.jantursky.crease.FoldAwareTwoPane
+import com.jantursky.crease.TwoPaneFallback
+
+@Composable
+fun Reader() {
+    FoldAwareTwoPane(
+        first = { Text("Contents") },
+        second = { Text("Chapter") },
+        fallback = TwoPaneFallback.SideBySide,
+        fallbackFraction = 0.3f,
+    )
+}
+```
+
+In a right-to-left layout direction the first pane sits on the start side, so it is right of a vertical fold and in the right part of the `SideBySide` fallback. A horizontal fold and the `Stacked` fallback do not change, and assistive technology still reads the first pane first. Before 1.10.0 the first pane stayed on the left in right-to-left layouts. If you rely on that, swap the two panes when `LocalLayoutDirection.current` is `Rtl`.
+
 On a large tablet or a desktop window you may want two panes even without a fold. Use window size classes for that decision and `FoldAwareTwoPane` for the fold. Crease does not replace them.

@@ -87,7 +87,7 @@ public class FoldAvoidingPopupPositionProvider(
  */
 @Composable
 public fun rememberFoldAvoidingPopupPositionProvider(delegate: PopupPositionProvider): PopupPositionProvider {
-    val separatingFold = rememberFoldState().separatingFold
+    val separatingFold = rememberSeparatingFold()
     val latestFold by rememberUpdatedState(separatingFold)
     return remember(delegate) { FoldAvoidingPopupPositionProvider(delegate) { latestFold } }
 }

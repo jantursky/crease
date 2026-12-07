@@ -93,18 +93,12 @@ apiValidation {
 
 kover {
     reports {
-        filters {
-            excludes {
-                // Platform glue is exercised on devices and simulators, not in host tests.
-                packages("com.jantursky.crease.platform")
-            }
-        }
         verify {
             rule {
-                bound { minValue = 90 }
+                bound { minValue = 95 }
                 bound {
                     coverageUnits = kotlinx.kover.gradle.plugin.dsl.CoverageUnit.BRANCH
-                    minValue = 78
+                    minValue = 80
                 }
             }
         }

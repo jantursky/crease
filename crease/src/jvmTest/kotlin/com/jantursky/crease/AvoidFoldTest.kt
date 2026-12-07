@@ -95,6 +95,22 @@ class AvoidFoldTest {
         }
 
     @Test
+    fun keepsItsPlaceWhileOnlyTheHingeAngleChanges() =
+        runWindowTest {
+            var state by mutableStateOf(FoldState.book(window, angle = 100f, foldWidth = 40f))
+            setWindowContent { ProvideFoldState(state) { AvoidingBox() } }
+            val placed = boundsOf("content")
+            repeat(5) {
+                state = FoldState.book(window, angle = 101f + it, foldWidth = 40f)
+                waitForIdle()
+                assertEquals(placed, boundsOf("content"))
+            }
+            state = verticalFold(300f)
+            waitForIdle()
+            assertEquals(Rect(300f, 0f, 1000f, 800f), boundsOf("content"))
+        }
+
+    @Test
     fun followsTheElementWhenItMoves() =
         runWindowTest {
             var x by mutableStateOf(0)

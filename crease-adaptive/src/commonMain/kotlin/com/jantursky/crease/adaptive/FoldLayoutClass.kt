@@ -5,7 +5,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.window.core.layout.WindowSizeClass
 import com.jantursky.crease.Posture
-import com.jantursky.crease.rememberFoldState
+import com.jantursky.crease.rememberPosture
 
 /**
  * The window size class and the Crease [Posture] together, so one `when` can pick a layout.
@@ -26,6 +26,6 @@ public data class FoldLayoutClass(
 @Composable
 public fun rememberFoldLayoutClass(): FoldLayoutClass {
     val sizeClass = rememberWindowAdaptiveInfo().windowSizeClass
-    val posture = rememberFoldState().posture
+    val posture = rememberPosture()
     return remember(sizeClass, posture) { FoldLayoutClass(sizeClass, posture) }
 }

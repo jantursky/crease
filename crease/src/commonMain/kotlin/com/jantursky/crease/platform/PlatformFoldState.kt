@@ -8,7 +8,7 @@ import com.jantursky.crease.FoldState
 
 /** The fold state this platform reports for the window hosting the composition. */
 @Composable
-internal expect fun rememberPlatformFoldState(): FoldState
+internal expect fun rememberPlatformFoldState(): State<FoldState>
 
 /**
  * A reader's hold on the platform's fold state. [state] is snapshot state, so reading it during layout

@@ -1,5 +1,7 @@
 package com.jantursky.crease
 
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -50,20 +52,25 @@ internal class AvoidFoldNode :
     GlobalPositionAwareModifierNode,
     CompositionLocalConsumerModifierNode {
     private var subscription: FoldStateSubscription? = null
+    private var fold: State<Fold?>? = null
     private var windowBounds: Rect? = null
 
     override fun onAttach() {
-        subscription = subscribeToPlatformFoldState(this)
+        val subscribed = subscribeToPlatformFoldState(this)
+        subscription = subscribed
+        val source = currentValueOf(LocalFoldStateOverride) ?: subscribed.state
+        // Read through a derived state, so a change of the hinge angle alone does not measure the node again.
+        fold = derivedStateOf { source.value.separatingFold }
     }
 
     override fun onDetach() {
         subscription?.release?.invoke()
         subscription = null
+        fold = null
         windowBounds = null
     }
 
-    private fun separatingFold(): Fold? =
-        (currentValueOf(LocalFoldStateOverride) ?: subscription?.state?.value)?.separatingFold
+    private fun separatingFold(): Fold? = fold?.value
 
     override fun MeasureScope.measure(
         measurable: Measurable,
