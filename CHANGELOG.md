@@ -2,7 +2,12 @@
 
 All notable changes to `io.github.jantursky:crease` are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.10.1] - 2026-12-19
+
+### Added
+
+- Docs: the Android and troubleshooting guides have compilable samples: reading the fold and the posture in a screen, a preview with `ProvideFoldState`, and checking for `FoldState.None`. Every guide ends with a "Try this" line that names a web demo example, a preview or a `crease-test` helper. `scripts/check-guides.py` runs in the docs CI job and fails when a guide lacks either.
+- The README usage block shows `rememberPosture()` for layout and `fallbackFraction`.
 
 ## [1.10.0] - 2026-12-07
 
@@ -85,7 +90,8 @@ All notable changes to `io.github.jantursky:crease` are listed here. The format 
 - `Modifier.avoidFold()` keeps an element's content on the larger side of a separating fold.
 - Targets: Android, iOS (iPhone Duo), JVM and wasmJs. JVM and wasmJs report no hinge unless a state is provided.
 
-[Unreleased]: https://github.com/jantursky/crease/compare/1.10.0...HEAD
+[Unreleased]: https://github.com/jantursky/crease/compare/1.10.1...HEAD
+[1.10.1]: https://github.com/jantursky/crease/compare/1.10.0...1.10.1
 [1.10.0]: https://github.com/jantursky/crease/compare/1.7.0...1.10.0
 [1.7.0]: https://github.com/jantursky/crease/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/jantursky/crease/compare/1.5.0...1.6.0

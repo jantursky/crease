@@ -36,7 +36,7 @@ Android has reported folds through Jetpack WindowManager for years, and iOS 27.1
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.jantursky:crease:1.10.0")
+            implementation("io.github.jantursky:crease:1.10.1")
         }
     }
 }
@@ -54,16 +54,17 @@ import com.jantursky.crease.FoldAwareTwoPane
 import com.jantursky.crease.Posture
 import com.jantursky.crease.TabletopLayout
 import com.jantursky.crease.TwoPaneFallback
-import com.jantursky.crease.rememberFoldState
 import com.jantursky.crease.rememberHinge
+import com.jantursky.crease.rememberPosture
 
 @Composable
 fun Recipe() {
-    // Book posture: one pane each side of the fold. Elsewhere: both panes side by side.
+    // Book posture: one pane each side of the fold. Elsewhere: 30% and 70% side by side.
     FoldAwareTwoPane(
         first = { Text("Ingredients") },
         second = { Text("Steps") },
         fallback = TwoPaneFallback.SideBySide,
+        fallbackFraction = 0.3f,
     )
 }
 
@@ -78,11 +79,12 @@ fun Player() {
 
 @Composable
 fun HingeReadout() {
-    val state = rememberFoldState()
+    // Layout reads the posture, which recomposes only when it changes. The angle is for the readout only.
+    val posture = rememberPosture()
     val angle = rememberHinge()?.angle
     Column {
-        Text("Posture: ${state.posture}")
-        if (state.posture != Posture.Flat && angle != null) Text("Hinge at ${angle.toInt()}°")
+        Text("Posture: $posture")
+        if (posture != Posture.Flat && angle != null) Text("Hinge at ${angle.toInt()}°")
     }
 }
 ```
@@ -144,7 +146,7 @@ An optional artifact, `io.github.jantursky:crease-adaptive`, gives the Material3
 ```kotlin
 // build.gradle.kts
 commonMain.dependencies {
-    implementation("io.github.jantursky:crease-adaptive:1.10.0")
+    implementation("io.github.jantursky:crease-adaptive:1.10.1")
 }
 ```
 

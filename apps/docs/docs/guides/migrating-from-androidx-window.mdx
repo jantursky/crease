@@ -91,3 +91,5 @@ Where you laid content out around the fold by hand, `FoldAwareTwoPane` and `Modi
 - **Other display features.** `WindowLayoutInfo.displayFeatures` can hold features that are not folds. Crease only reports folds, the hinge and display cutouts.
 - **Activity embedding and rear display mode.** Split activities, embedding rules and moving the whole activity to the outer display are WindowManager features Crease does not wrap. The `crease-cover` artifact shows content on the outer display using window areas, and does not start rear display mode. See [cover display](/guides/cover-display).
 - **Support for older versions.** Crease's minimum SDK is 23, but WindowManager still has to work on the device for folds to appear.
+
+Try this: a preview that wraps your screen in `ProvideFoldState(FoldState.book(...))`, next to the old WindowManager code it replaces.

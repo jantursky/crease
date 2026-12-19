@@ -142,3 +142,5 @@ jobs:
         run: bun run build:docs
       - name: llms.txt lists every page and the FAQ markup matches the text
         run: python3 scripts/check-llms.py
+      - name: Every guide has a compiling sample and a "Try this" line
+        run: python3 scripts/check-guides.py

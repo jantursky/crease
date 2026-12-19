@@ -34,3 +34,34 @@ A preview has no hinge unless you provide one. Use `ProvideFoldState(FoldState.b
 ## Fold coordinates look wrong
 
 `Fold.bounds` and `FoldState.cutouts` are in window coordinates and pixels, not dp and not local to your composable. Convert with `LocalDensity` when you compare them with sizes in dp.
+
+## Checking for a fold source in code
+
+Test for `FoldState.None` when a screen should behave differently without a fold source. `FoldState.None` is what Crease returns when no platform reports a hinge.
+
+```kotlin
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.tooling.preview.Preview
+import com.jantursky.crease.FoldState
+import com.jantursky.crease.ProvideFoldState
+import com.jantursky.crease.rememberFoldState
+
+@Composable
+fun FoldSourceLabel() {
+    val state = rememberFoldState()
+    Text(if (state == FoldState.None) "No fold source on this platform" else "Fold source active")
+}
+
+// Force a book-shaped fold to see the layout that a real device would show.
+@Preview(widthDp = 840, heightDp = 640)
+@Composable
+private fun FoldSourceLabelBookPreview() {
+    ProvideFoldState(FoldState.book(windowSize = Size(2208f, 1840f))) {
+        FoldSourceLabel()
+    }
+}
+```
+
+Try this: the `FoldSourceLabelBookPreview` preview in Android Studio, or `ProvideFoldState` with `FoldState.book` in a test of your own screen.

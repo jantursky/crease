@@ -75,3 +75,5 @@ On Android it is built from a `ClipData`. Check the Compose Multiplatform docume
 
 - Drag and drop is only as available as the platform makes it. Check the platforms you target before relying on it.
 - Crease does not give the fold bounds to the drag event. `FoldAwareTwoPane` and `avoidFold()` are what keep the panes and handles clear of it.
+
+Try this: a test with `setContentWithFold` from `crease-test`, moving the fold with `FoldController` while the drag runs.

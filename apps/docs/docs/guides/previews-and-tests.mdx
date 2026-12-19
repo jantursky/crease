@@ -170,3 +170,5 @@ class FoldingReaderTest {
 | `state` | The state the content currently sees. |
 
 `FoldStatePresets.Seamless` (a panel that is one piece across the fold) and `FoldStatePresets.Divided` (a 40 px division that occludes content) give a window size and fold width, and build a state for each posture. They are fixtures, not measurements of a particular device. The sizes are in pixels, so run tests at density 1.
+
+Try this: `FoldStatePresets.Divided` in a test with `setContentWithFold` from `crease-test`, then change the fold during the test.

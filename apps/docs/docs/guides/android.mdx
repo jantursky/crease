@@ -33,3 +33,53 @@ For unit and UI tests, use [`ProvideFoldState`](/guides/previews-and-tests); you
 ## Seamless folds
 
 Many foldables have a panel without a gap. WindowManager reports a fold of zero width, and `isSeparating` is true only while the device is half open. `FoldAwareTwoPane` then splits at the fold line with nothing hidden. Do not assume a fold has width.
+
+## Reading the fold in a screen
+
+`rememberFoldState()` gives the whole state. `rememberPosture()` and `rememberFold()` give only the posture or the fold, and recompose only when those change, not on every angle reading from the sensor. Use them for layout.
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.tooling.preview.Preview
+import com.jantursky.crease.FoldState
+import com.jantursky.crease.ProvideFoldState
+import com.jantursky.crease.rememberFoldState
+import com.jantursky.crease.rememberPosture
+
+@Composable
+fun FoldReader() {
+    val state = rememberFoldState()
+    val posture = rememberPosture()
+    Column {
+        Text("Posture: $posture")
+        Text("Hinge: ${state.hinge?.status ?: "none"}")
+    }
+}
+
+// A preview with a book-shaped fold. The window size is in pixels.
+@Preview(widthDp = 840, heightDp = 640)
+@Composable
+private fun FoldReaderPreview() {
+    ProvideFoldState(FoldState.book(windowSize = Size(2208f, 1840f))) {
+        FoldReader()
+    }
+}
+```
+
+In an Activity, put the reader in `setContent`. The Activity itself needs no Crease code, because the state comes from the composition:
+
+```kotlin
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            FoldReader()
+        }
+    }
+}
+```
+
+Try this: run the `FoldReaderPreview` preview in Android Studio, or open the Posture example on the web demo and change the fold.
